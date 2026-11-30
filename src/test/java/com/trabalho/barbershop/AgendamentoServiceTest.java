@@ -24,6 +24,7 @@ import com.trabalho.barbershop.services.exceptions.DatabaseException;
 
 @ExtendWith(MockitoExtension.class)
 class AgendamentoServiceTest {
+    
 
     @Mock
     private AgendamentoRepository agendamentoRepository;

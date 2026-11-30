@@ -1,0 +1,60 @@
+name: CI # nome do meu robo
+
+on: #quando ele acorda ( quando é feito um ajuste direto no main ou pedir para juntar o codigo no main) 
+  push: 
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# robo só pode ler o código, copiar para vm e testar, sem apagar ou mudar nada do repositório 
+permissions:
+  contents: read
+
+
+# trabalhos do robo
+jobs:
+  testes-unitarios:
+    name: Testes unitários (JUnit 5 + Mockito) 
+    runs-on: ubuntu-latest // em que computador vai testar, maquina virtual em linux mais recente 
+    steps: # passos 
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4  #usa:, chama uma ferramenta pronta, essa copia o codigo para uma vm
+
+      - name: Instalar o Java 17
+        uses: actions/setup-java@v4 # usa outra ferramenta pronta, prepara o ambiente java na vm
+        #instala o java para funcionar 
+        
+        with: #com ( vai passar as configurações ao instalar o java) 
+          distribution: temurin # marca do java, temurin é gratuito, codigo aberto ..
+          java-version: '17' # versão usada de suporte de longo prazo, ideal usar a mesma versçao do projeto 
+          cache: maven #gaveta de reaproveitamento, guarda as bibliotecas que o maven guarda 
+
+      - name: Rodar os testes
+        run: mvn --batch-mode test #executa o comando chamando o maven para rodar todos os testes do meu projeto java 
+        # batch-mode faz rodar mais limpo, tira os enfeites 
+
+  analise-estatica-semgrep:  
+    name: Análise estática (Semgrep) # procura brechas de segurança 
+    runs-on: ubuntu-latest # maquina virtual linux
+    
+    container:  #caixa pronta com todas as configurações necessárias do sengrep 
+      image: semgrep/semgrep # diz qual conteiner eu vou utilizar 
+      
+    steps: # passos 
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4 # baixa o cód do repositório para a vm
+
+      - name: Rodar o Semgrep
+        run: > #executar o comando para o programa ler todo o meu código, escanear 
+          semgrep scan 
+          --config p/default       
+          --config p/owasp-top-ten    
+          --config p/java    
+          --severity ERROR  
+          --error    
+
+       #escolha das regras padrão
+       # escolha de regras que procura as 10 falhas famosas
+       #escolha de regras expecifica de java, analisa a linguagem java e falhas típicas da linguagem 
+        # avisa apenas os avisos graves 
+        # manda o sengrep falhar se achar a falha grave 
