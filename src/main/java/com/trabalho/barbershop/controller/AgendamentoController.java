@@ -57,6 +57,7 @@ public class AgendamentoController {
         return ResponseEntity.ok(horarios);
     }
 
+    
     @GetMapping("/telefone/{telefone}")
         public ResponseEntity<List<AgendamentoResponseDTO>> buscarPorTelefone(
         @PathVariable String telefone) {

@@ -17,6 +17,7 @@ public class AuthController {
         this.service = service;
     }
 
+
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDTO> login(@RequestBody AuthRequestDTO dto) {
         AuthResponseDTO response = service.login(dto);

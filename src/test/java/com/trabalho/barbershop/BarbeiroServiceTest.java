@@ -29,9 +29,9 @@ class BarbeiroServiceTest {
 
         // ARRANGE
         UsuarioRequestDTO dto = new UsuarioRequestDTO();  
-        dto.setNome("Rafael"); 
+        dto.setNome("Renan"); 
         dto.setTelefone("43999999999");
-        dto.setEmail("rafael@gmail.com");
+        dto.setEmail("renan@gmail.com");
         dto.setSenha("123456");
 
         Usuario barbeiro = new Usuario();  
@@ -48,9 +48,8 @@ class BarbeiroServiceTest {
 
         // ASSERT
         assertThat(response).isNotNull();  
-        assertThat(response.getNome()).isEqualTo("Rafael"); 
+        assertThat(response.getNome()).isEqualTo("Renan"); 
     }
-
 
     @Test
     void deveLancarErroQuandoTelefoneJaExistir() {
