@@ -56,7 +56,7 @@ class ServicoServiceTest {
 
         // ASSERT
         assertThat(response).isNotNull();
-        assertThat(response.getNome()).isEqualTo("Corte ");
+        assertThat(response.getNome()).isEqualTo("Corte masculino");
     }
 
     @Test
