@@ -71,6 +71,7 @@ class ServicoServiceTest {
 
         when(repository.findByNome(dto.getNome())).thenReturn(Optional.of(servico));
 
+        
         // ACT + ASSERT
         assertThrows(DatabaseException.class, () -> service.salvar(dto)
         );
