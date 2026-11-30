@@ -56,7 +56,7 @@ class ServicoServiceTest {
 
         // ASSERT
         assertThat(response).isNotNull();
-        assertThat(response.getNome()).isEqualTo("Corte masculino");
+        assertThat(response.getNome()).isEqualTo("barbu");
     }
 
     @Test
@@ -70,6 +70,7 @@ class ServicoServiceTest {
         servico.setNome("Corte masculino");
 
         when(repository.findByNome(dto.getNome())).thenReturn(Optional.of(servico));
+
 
         // ACT + ASSERT
         assertThrows(DatabaseException.class, () -> service.salvar(dto)
